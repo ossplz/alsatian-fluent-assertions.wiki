@@ -1,5 +1,21 @@
 Where [property assertions][props] deal with an entity's specific properties, simple entity assertions talk about the whole entity, itself. This page describes the available methods.
 
+## defined
+
+Checks whether the contextual value is defined.
+
+**Scope:** Preserves/unchanged.
+
+```typescript
+defined(): IFluentCore<T>;
+```
+
+### Example
+
+```typescript
+Assert(val).defined();
+```
+
 ## equals
 
 Compares the contextual value with an expected one. By default, the comparison is shallow and strictly equal (===).
@@ -33,20 +49,38 @@ deepLooselyEquals(expected: T): IFluentCore<T>;
 
 EqType can be one of `deepStrictly`, `deepLoosely`, `loosely`, or `strictly`.
 
-## defined
+## has
 
-Checks whether the contextual value is defined.
+Existence-checks the selected property and optionally narrows the fluent context to its value.
 
-**Scope:** Preserves/unchanged.
+**Scope:** Can be narrowed to the selected property's value (see [that]).
 
 ```typescript
-defined(): FluentMatcherCore<T, TParent>;
+has<R>(selector: (t: T) => R): INarrowableFluentCore<T, R>;
 ```
 
 ### Example
 
 ```typescript
-Assert(val).defined();
+Assert(myModel).has(p => p.prop).that.equals(42);
+```
+
+## is
+
+Checks whether the contextual value is an instance of the expected type.
+
+**Scope:** Preserves/unchanged.
+
+```typescript
+is(expectedType: {
+        new(): any;
+    }): IFluentCore<T>;
+```
+
+### Example
+
+```typescript
+Assert(val).is(MyModel);
 ```
 
 ## matches, hasMatch
@@ -75,6 +109,24 @@ Assert(val)
   .that.equals(3);
 ```
 
+## satisfies
+
+Checks whether the contextual value satisfies the given predicate (causes it to evaluate to true).
+
+**Scope:** Preserves/unchanged.
+
+```typescript
+satisfies(
+        predicate: (t: T) => boolean
+    ): IFluentCore<T>;
+```
+
+### Example
+
+```typescript
+Assert(val).satisfies(v => complicatedBizConstraint(val));
+```
+
 ## throws
 
 Checks whether the contextual value throws an error. The parameter `errorType` is optional,
@@ -98,58 +150,6 @@ Assert(lambda)
     message: /some regex/,
     custom: c => Assert(c).defined() // ...
   });
-```
-
-## satisfies
-
-Checks whether the contextual value satisfies the given predicate (causes it to evaluate to true).
-
-**Scope:** Preserves/unchanged.
-
-```typescript
-satisfies(
-        predicate: (t: T) => boolean
-    ): IFluentCore<T>;
-```
-
-### Example
-
-```typescript
-Assert(val).satisfies(v => complicatedBizConstraint(val));
-```
-
-## is
-
-Checks whether the contextual value is an instance of the expected type.
-
-**Scope:** Preserves/unchanged.
-
-```typescript
-is(expectedType: {
-        new(): any;
-    }): IFluentCore<T>;
-```
-
-### Example
-
-```typescript
-Assert(val).is(MyModel);
-```
-
-## has
-
-Existence-checks the selected property and optionally narrows the fluent context to its value.
-
-**Scope:** Can be narrowed to the selected property's value (see [that]).
-
-```typescript
-has<R>(selector: (t: T) => R): INarrowableFluentCore<T, R>;
-```
-
-### Example
-
-```typescript
-Assert(myModel).has(p => p.prop).that.equals(42);
 ```
 
 [props]: property-assertions "Property assertions wiki page"
