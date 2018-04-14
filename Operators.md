@@ -48,8 +48,10 @@ Narrows the assertion scope to the last operation's implied result. Available on
 narrowing the scope is possible/meaningful.
 
 ```typescript
-Assert({ prop: 3}).has(p => p.prop).that.equals(3); // valid
 Assert({ prop: 3})
   .has(p => p.prop)
-  .equals(3); // not valid - speaks of original object.
+  .that.equals(3);   // valid assertion.
+Assert({ prop: 3})
+  .has(p => p.prop)
+  .equals(3);        // will fail - speaks of original object, which does not equal 3.
 ```
