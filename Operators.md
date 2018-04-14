@@ -1,15 +1,23 @@
-The fluent assertions API has several operators available to modify the fluent expression.
+The fluent assertions API has several operators available to modify the current, fluent expression.
+They are listed alphabetically, below.
 
-## that
+## lastContextualValue
 
-Narrows the assertion scope to the last operation's implied result. Available only when
-narrowing the scope is possible/meaningful.
+Unwraps the contextual value from the Expect framework, and returns it. Useful mainly for debugging.
 
 ```typescript
-Assert({ prop: 3}).has(p => p.prop).that.equals(3); // valid
-Assert({ prop: 3})
-  .has(p => p.prop)
-  .equals(3); // not valid - speaks of original object.
+let propVal = Assert({ prop: 3 }).has(p => p.prop).lastContextualValue;
+// propVal now equals 3
+```
+
+## maybe
+
+Facilitates parameterized testing (e.g., `@TestCase`).
+
+```typescript
+Assert(lambda)
+  .maybe(ok)
+  .to.throw();
 ```
 
 ## not
@@ -34,21 +42,14 @@ Assert(lambda)
   .not.has({ message: msg });
 ```
 
-## maybe
+## that
 
-Facilitates parameterized testing (e.g., `@TestCase`).
-
-```typescript
-Assert(lambda)
-  .maybe(ok)
-  .to.throw();
-```
-
-## lastContextualValue
-
-Unwraps the contextual value from the Expect framework, and returns it. Useful mainly for debugging.
+Narrows the assertion scope to the last operation's implied result. Available only when
+narrowing the scope is possible/meaningful.
 
 ```typescript
-let propVal = Assert({ prop: 3 }).has(p => p.prop).lastContextualValue;
-// propVal now equals 3
+Assert({ prop: 3}).has(p => p.prop).that.equals(3); // valid
+Assert({ prop: 3})
+  .has(p => p.prop)
+  .equals(3); // not valid - speaks of original object.
 ```
