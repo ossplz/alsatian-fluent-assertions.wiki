@@ -1,6 +1,6 @@
 ## Grammar can be weird sometimes, yes?
 
-Yes. But we're coding, not writing prose. 😛 We did our best within the confines of English and Typescript. So, please file your formal complaints with Microsoft and Britain, and definitely Microsoft's British headquarters.
+Yes, but we're coding, not writing prose. 😛 We're doing our best within the confines of English and Typescript. So, please... file your formal complaints with Microsoft and Britain, and definitely Microsoft's British headquarters.
 
 Example:
 ```typescript
