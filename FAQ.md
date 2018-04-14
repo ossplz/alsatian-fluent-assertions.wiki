@@ -1,4 +1,4 @@
-## Grammar can be weird sometimes, yes?
+## The fluent grammar can be weird sometimes, yes?
 
 Yes, but we're coding, not writing prose. 😛 We're doing our best within the confines of English and Typescript. So, please... file your formal complaints with Microsoft and Britain, and definitely Microsoft's British headquarters.
 
