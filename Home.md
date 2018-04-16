@@ -33,12 +33,18 @@ Here's another way to write the first example:
 ```typescript
 Assert(viewModel)
   .is(SomeClass)
-  .has({
+  .hasProperties({
     prop: p => Assert(p)
       .hasMatch(/(\d+)/)
       .that.hasElements([d => +d == 3], "fromStart");
   });
 ```
+
+Downsides to using our fluent API:
+
+1. The natural language grammar [can sound a bit unnatural, at times.](FAQ)
+2. We haven't yet implemented support for Alsatian property and method spies. You'd have to use
+   the default Expect framework, for the moment (you can use both, at the same time).
 
 ## Forking scopes
 
