@@ -25,7 +25,7 @@ Expect(viewModel instanceof SomeClass).toBeTruthy();
 Expect(viewModel.prop).toBeDefined();
 let regex = /(\d+)/;
 Expect(viewModel.prop).toMatch(regex);
-Expect(viewModel.prop.match(regex)[0]).toEqual(3);
+Expect(+viewModel.prop.match(regex)[0]).toEqual(3);
 ```
 
 Here's another way to write the first example:
