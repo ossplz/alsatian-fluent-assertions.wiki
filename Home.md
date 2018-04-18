@@ -40,6 +40,8 @@ Assert(viewModel)
   });
 ```
 
+(P.S. There are a number of ways to make [property assertions][properties]. For clarity, the above version is somewhat verbose.)
+
 Downsides to using our fluent API:
 
 1. The natural language grammar [can sound a bit unnatural, at times.](FAQ)
