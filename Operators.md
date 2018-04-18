@@ -12,13 +12,16 @@ let propVal = Assert({ prop: 3 }).has(p => p.prop).lastContextualValue;
 
 ## maybe
 
-Facilitates parameterized testing (e.g., `@TestCase`).
+Conditional `not` intended to facilitate parameterized testing (e.g., `@TestCase`).
+
+**Note:** As with `not`, `maybe` only affects the next term. This is intentional since
+there is no concept of an explicitly-parenthetic expression, and tests could become confusing.
+It's better to keep your tests simple.
 
 ```typescript
-Assert(lambda)
-  .maybe(ok)
-  .to.throw();
+Assert(lambda).maybe(will).throws();
 ```
+
 
 ## not
 
@@ -29,7 +32,7 @@ Negates subsequent context, e.g., `Assert(val).not.equals(3)`.
 ```typescript
 Assert(lambda)
   .not.throws(MyError)
-  .that.has({ message: msg });
+    .that.has({ message: msg });
 ```
 
 It might be tempting to believe this assertion will pass as long as any errors thrown don't have a message
