@@ -11,7 +11,7 @@ A shorthand alias for [hasProperties](#hasProperties), [hasProperty](#hasPropert
 ```
 
 ## hasAll
-Shorthand for [hasAllProperties](#hasAllProperties).
+Alternative [hasProperties](#hasProperties) that requires (at compile time) **all properties** to be specified, not only a subset. Failure to do so will result in compile-time errors. This helps ensure that your tests stay up-to-date with any model changes.
 
 ## hasProperties
 Recursively asserts over the contextual value's properties.
@@ -37,10 +37,6 @@ Each property can be a:
 4. regular expression
 5. value whose type is the same as the original property. In this case, a strict equals (===) will be performed.
 6. nested dictionary of property assertions for that (complex) value's properties
-
-## hasAllProperties
-
-Like `hasProperties`, except that it requires (at compile time) all properties to be specified, not only a subset. Failure to do so will result in compile-time errors. This helps ensure that your tests stay up-to-date with any model changes.
 
 ## hasKeys
 
