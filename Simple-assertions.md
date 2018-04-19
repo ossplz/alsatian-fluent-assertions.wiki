@@ -1,6 +1,6 @@
 Where [property assertions][props] deal with an entity's specific properties, simple entity assertions talk about the whole entity, itself. This page describes the available methods.
 
-## 🔹 converted
+## converted
 Performs the specified transformation and returns the result in the fluent context.
 Shorthand for `hasProperty(o => transform(o)).that` (obviates `that`).
 Included for clarity.
@@ -133,6 +133,8 @@ Assert({ one: 1 }).isEmpty(); // fail
 Asserts that the value can be coerced to false (e.g., !value === true). Ex: empty strings,
 zero, null, undefined, false, etc.
 
+**Note:** For a strict `false` check, use [equals](#equals).
+
 **Scope:** Preserves/unchanged.
 
 ```typescript
@@ -148,6 +150,8 @@ Assert(" ").isFalsy(); // fail
 ## isTruthy
 Asserts that the value can be coerced to true. Ex: non-empty strings, numbers not equal
 to zero, objects, true, etc.
+
+**Note:** For a strict `true` check, use [equals](#equals).
 
 **Scope:** Preserves/unchanged.
 
