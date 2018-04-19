@@ -1,23 +1,29 @@
 Where [property assertions][props] deal with an entity's specific properties, simple entity assertions talk about the whole entity, itself. This page describes the available methods.
 
-## defined
+## converted
+Performs the specified transformation and returns the result in the fluent context.
+Shorthand for `hasProperty(o => transform(o)).that.` (obviates `that`).
+Included for clarity.
 
-Checks whether the contextual value is defined.
-
-**Scope:** Preserves/unchanged.
+**Scope:** Automatically switches/narrows to the converted value.
 
 ```typescript
-defined(): IFluentCore<T>;
+converted<R>(lambda: (v: T) => R): IFluentCore<R>;
 ```
 
 ### Example
-
 ```typescript
-Assert(val).defined();
+Assert("agent 005")
+  .hasMatch(/\d+/)
+  .that.converted(m => +m[0])
+  .equals(5);
+Assert("agent 005")
+  .hasMatch(/\d+/)
+  .that.converted(Number)
+  .equals(5);
 ```
 
 ## equals
-
 Compares the contextual value with an expected one. By default, the comparison is shallow and strictly equal (===).
 
 **Scope:** Preserves/unchanged.
@@ -27,7 +33,6 @@ equals(expected: T, eqType: EqType = EqType.strictly): IFluentCore<T>;
 ```
 
 ### Example
-
 ```typescript
 Assert(returnVal).equals(3.14);
 Assert(viewModel).has(p => p.prop).that.equals(3.14);
@@ -45,28 +50,40 @@ deeplyEquals(
 deepStrictlyEquals(expected: T): IFluentCore<T>;
 deepLooselyEquals(expected: T): IFluentCore<T>;
 ```
-### Comparison types
 
+### Comparison types
 EqType can be one of `deepStrictly`, `deepLoosely`, `loosely`, or `strictly`.
 
-## has
-
+## hasProperty
 Existence-checks the selected property and optionally narrows the fluent context to its value.
 
 **Scope:** Can be narrowed to the selected property's value (see [that]).
 
 ```typescript
-has<R>(selector: (t: T) => R): INarrowableFluentCore<T, R>;
+hasProperty<K extends keyof T>(key: K): INarrowableFluentCore<T, T[K]>;
+hasProperty<K extends keyof T>(selector: (o: T) => T[K]): INarrowableFluentCore<T, T[K]>;
 ```
 
 ### Example
+```typescript
+Assert(myModel).hasProperty(p => p.prop).that.equals(42);
+```
+
+## hasSingle
+Asserts that the given list contains only one element. Errors if not an array.
+
+**Scope:** Can be narrowed to the first element's value (see [that]).
 
 ```typescript
-Assert(myModel).has(p => p.prop).that.equals(42);
+hasSingle(): T extends any[] ? INarrowableFluentCore<T, T[0]> : void;
+```
+
+### Example
+```typescript
+Assert([314]).hasSingle().that.equals(314)
 ```
 
 ## is
-
 Checks whether the contextual value is an instance of the expected type.
 
 **Scope:** Preserves/unchanged.
@@ -78,13 +95,74 @@ is(expectedType: {
 ```
 
 ### Example
-
 ```typescript
 Assert(val).is(MyModel);
 ```
 
-## matches, hasMatch
+## isDefined
+Checks whether the contextual value is defined.
 
+**Scope:** Preserves/unchanged.
+
+```typescript
+isDefined(): IFluentCore<T>;
+```
+
+### Example
+```typescript
+Assert(val).defined();
+```
+
+## isEmpty
+Asserts that the given array, object, or string is empty.
+
+**Scope:** Preserves/unchanged.
+
+```typescript
+isEmpty(): IFluentCore<T>;
+```
+
+### Example
+```typescript
+Assert([]).isEmpty(); // pass
+Assert({}).isEmpty(); // pass
+Assert("").isEmpty(); // pass
+Assert({ one: 1 }).isEmpty(); // fail
+```
+
+## isFalsy
+Asserts that the value can be coerced to false (e.g., !value === true). Ex: empty strings,
+zero, null, undefined, false, etc.
+
+**Scope:** Preserves/unchanged.
+
+```typescript
+isFalsy(): IFluentCore<T>;
+```
+
+### Example
+```typescript
+Assert("").isFalsy(); // pass
+Assert(" ").isFalsy(); // fail
+```
+
+## isTruthy
+Asserts that the value can be coerced to true. Ex: non-empty strings, numbers not equal
+to zero, objects, true, etc.
+
+**Scope:** Preserves/unchanged.
+
+```typescript
+isTruthy(): IFluentCore<T>;
+```
+
+### Example
+```typescript
+Assert(123).isTruthy(); // pass
+Assert(0).isTruthy(); // fail
+```
+
+## matches, hasMatch
 Check whether the contextual value matches the given regular expression.
 
 **Scope:** `hasMatch` optionally narrows the scope (see [that]) to the matching parts. Exists to avoid
@@ -96,7 +174,6 @@ hasMatch(matcher: RegExp): INarrowableFluentCore<T, Array<string>>;
 ```
 
 ### Example
-
 ```typescript
 Assert(val)
   .matches(/(\d+)-(\d+)-(\d+)/);
@@ -110,7 +187,6 @@ Assert(val)
 ```
 
 ## satisfies
-
 Checks whether the contextual value satisfies the given predicate (causes it to evaluate to true).
 
 **Scope:** Preserves/unchanged.
@@ -122,13 +198,11 @@ satisfies(
 ```
 
 ### Example
-
 ```typescript
 Assert(val).satisfies(v => complicatedBizConstraint(val));
 ```
 
 ## throws
-
 Checks whether the contextual value throws an error. The parameter `errorType` is optional,
 and, if provided, the assertion will fail if the thrown error isn't an instance of it.
 
@@ -142,7 +216,6 @@ throw<TError extends Error>(errorType?: {
 ```
 
 ### Example
-
 ```typescript
 Assert(lambda)
   .throws(MyError)
