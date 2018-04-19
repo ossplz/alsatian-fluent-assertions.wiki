@@ -1,8 +1,8 @@
 Where [property assertions][props] deal with an entity's specific properties, simple entity assertions talk about the whole entity, itself. This page describes the available methods.
 
-## converted
+## 🔹 converted
 Performs the specified transformation and returns the result in the fluent context.
-Shorthand for `hasProperty(o => transform(o)).that.` (obviates `that`).
+Shorthand for `hasProperty(o => transform(o)).that` (obviates `that`).
 Included for clarity.
 
 **Scope:** Automatically switches/narrows to the converted value.
@@ -13,12 +13,11 @@ converted<R>(lambda: (v: T) => R): IFluentCore<R>;
 
 ### Example
 ```typescript
-Assert("agent 005")
-  .hasMatch(/\d+/)
+Assert("agent 005").hasMatch(/\d+/)
   .that.converted(m => +m[0])
   .equals(5);
-Assert("agent 005")
-  .hasMatch(/\d+/)
+
+Assert("agent 005").hasMatch(/\d+/)
   .that.converted(Number)
   .equals(5);
 ```
@@ -90,7 +89,7 @@ Checks whether the contextual value is an instance of the expected type.
 
 ```typescript
 is(expectedType: {
-        new(): any;
+        new(...args: any[]): any;
     }): IFluentCore<T>;
 ```
 
