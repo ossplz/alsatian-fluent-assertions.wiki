@@ -13,6 +13,9 @@ A shorthand alias for [hasProperties](#hasProperties), [hasProperty](#hasPropert
 ## hasAll
 Alternative [hasProperties](#hasProperties) that requires (at compile time) **all properties** to be specified, not only a subset. Failure to do so will result in compile-time errors. This helps ensure that your tests stay up-to-date with any model changes.
 
+## hasAllAsserts
+As with [hasAll](#hasAll) and [hasProperties](#hasProperties), this is an alternative to [hasAsserts](#hasAsserts) that requires (at compile time) **all properties** to be specified, not only a subset.
+
 ## hasAsserts
 Alias for either [hasElements](#hasElements) or [has](#has)/[hasProperties](#hasProperties)
 called with `MatchMode.asserts`. When calling user-provided lambdas, ensures the contextual
