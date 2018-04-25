@@ -1,4 +1,4 @@
-The following methods analyze the components of an entity, rather than the [entity as a whole][entity]. As with entity assertions, property assertions can be negated with `not` and `maybe` (see [core selectors and modifiers][core]).
+The following assertions deal with the components of an entity. As with [simple] and [array] assertions, property assertions can be negated with `not` and `maybe` (see [operators]).
 
 ## has
 A shorthand alias for [hasProperties](#hasProperties), [hasProperty](#hasProperty), and [hasKeys](#hasKeys).
@@ -17,7 +17,7 @@ Alternative [hasProperties](#hasProperties) that requires (at compile time) **al
 As with [hasAll](#hasAll) and [hasProperties](#hasProperties), this is an alternative to [hasAsserts](#hasAsserts) that requires (at compile time) **all properties** to be specified, not only a subset.
 
 ## hasAsserts
-Alias for either [hasElements](#hasElements) or [has](#has)/[hasProperties](#hasProperties)
+Alias for either [hasElements](array-assertions#hasElements) or [has](#has)/[hasProperties](#hasProperties)
 called with `MatchMode.asserts`. When calling user-provided lambdas, ensures the contextual
 value is already wrapped in an `Assert()`.
 
@@ -63,13 +63,6 @@ Verifies that the contextual value contains the given keys, with no assumptions 
 Assert(viewModel).hasKeys(["one", "two", "three"]);
 ```
 
-## hasElements
-
-Verifies that the contextual value (an array) contains the given elements.
-
-```typescript
-Assert(results).hasElements([4,5,6]);
-```
-
-[entity]: entity-assertions "Entity assertions wiki page"
+[simple]: simple-assertions "Simple assertions wiki page"
+[array]: array-assertions "Array assertions wiki page"
 [core]: core-selectors-and-modifiers "Core selectors and modifiers wiki page"
