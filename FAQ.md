@@ -17,5 +17,5 @@ If it doesn't work, then we might have a real issue. In that case, please let us
 
 The API is still in an early stage of development, so we might come to it on our own, soon.
 
-In the near future, we hope to add several more fluent methods, and to support Alsatian xUnit's Spy functionality.
+In the near future, we hope to add several more fluent methods, and maybe to support Alsatian xUnit's Spy functionality.
 
