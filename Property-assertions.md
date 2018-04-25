@@ -4,7 +4,7 @@ The following methods analyze the components of an entity, rather than the [enti
 A shorthand alias for [hasProperties](#hasProperties), [hasProperty](#hasProperty), and [hasKeys](#hasKeys).
 
 ```
-  Assert([1,2,3]).has([1,2]);               // same as .hasKeys([1,2])
+  Assert([1,2,3]).has(2);               // same as .hasKeys([1,2])
   Assert({ myProp: 3 }).has("myProp");      // same as .hasProperty(o => o.myProp)
   Assert({ myProp: 3 }).has(o => o.myProp); // same as .hasProperty(o => o.myProp)
   Assert({ myProp: 3 }).has({ myProp: 3 }); // same as .hasProperties({ myProp: 3 })
@@ -12,6 +12,20 @@ A shorthand alias for [hasProperties](#hasProperties), [hasProperty](#hasPropert
 
 ## hasAll
 Alternative [hasProperties](#hasProperties) that requires (at compile time) **all properties** to be specified, not only a subset. Failure to do so will result in compile-time errors. This helps ensure that your tests stay up-to-date with any model changes.
+
+## hasAsserts
+Alias for either [hasElements](#hasElements) or [has](#has)/[hasProperties](#hasProperties)
+called with `MatchMode.asserts`. When calling user-provided lambdas, ensures the contextual
+value is already wrapped in an `Assert()`.
+
+```typescript
+Assert(myArray).hasAsserts([v => v.matches(/something/)]);
+Assert(obj).hasAsserts({ myProp: v => v.equals(2) });
+Assert(myArray).hasElements([v => v.matches(/something/)], MatchMode.asserts);
+Assert(obj).hasProperties({ myProp: v => v.equals(2) }, MatchMode.asserts);
+```
+
+As with the aliased methods, this only impacts lambda assertion behavior. All other behavior, like non-lambda-valued property/element comparisons, remains the same.
 
 ## hasProperties
 Recursively asserts over the contextual value's properties.
