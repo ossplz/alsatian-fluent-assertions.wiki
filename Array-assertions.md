@@ -115,8 +115,50 @@ where actualValue is the current property's value, and IFluentNode is the return
 value of an assertion (lets the framework know you didn't intend a boolean assertion).
 
 ## hasFirst
+Checks whether the contextual array contains at least one element. If so, you can
+narrow the assertion scope to that first element with the 'that' operator.
+
+**Fluent scope**: Can be narrowed to the first element (see [that]).
+
+```typescript
+hasFirst(): T extends any[] | string ? INarrowableFluentCore<T, T[0]> : void;
+```
+
+## Examples
+
+```typescript
+Assert([1,2,3]).hasFirst();
+Assert([]).not.hasFirst();
+Assert(["the", "quick", "brown", "fox"])
+  .hasFirst()
+  .that.equals("the");
+Assert("asdf")
+  .hasFirst()
+  .that.equals("a");
+```
 
 ## hasLast
+Checks whether the contextual array contains at least one element. If so, you can
+narrow the assertion scope to the last element with the 'that' operator.
+
+**Fluent scope**: Can be narrowed to the last element (see [that]).
+
+```typescript
+hasLast(): T extends any[] | string ? INarrowableFluentCore<T, T[0]> : void;
+```
+
+### Examples
+
+```typescript
+Assert([1,2,3]).hasLast();
+Assert([]).not.hasLast();
+Assert(["the", "quick", "brown", "fox"])
+  .hasLast()
+  .that.equals("fox");
+Assert("asdf")
+  .hasLast()
+  .that.equals("f");
+```
 
 ## hasNth
 Checks whether the contextual array has an element at the given, zero-based index.
@@ -132,10 +174,14 @@ hasNth<N extends number>(n: N):
 ### Examples
 
 ```typescript
+Assert([1,2,3]).hasNth(1);
+Assert([]).not.hasNth(1);
 Assert(["the", "quick", "brown", "fox"])
   .hasNth(2)
   .that.equals("brown");
-Assert("asdf").hasNth(3).that.equals("f");
+Assert("asdf")
+  .hasNth(3)
+  .that.equals("f");
 ```
 
 [property]: property-assertions "Property assertions wiki page"
