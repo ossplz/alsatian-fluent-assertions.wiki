@@ -114,5 +114,30 @@ A lambda assertion should be of the form
 where actualValue is the current property's value, and IFluentNode is the return
 value of an assertion (lets the framework know you didn't intend a boolean assertion).
 
+## hasFirst
+
+## hasLast
+
+## hasNth
+Checks whether the contextual array has an element at the given, zero-based index.
+If so, you can narrow the assertion scope to that element with the 'that' operator.
+
+**Fluent scope**: Can be narrowed to the nth element (see [that]).
+
+```typescript
+hasNth<N extends number>(n: N):
+    T extends any[] | string ? INarrowableFluentCore<T, T[N]> : void;
+```
+
+### Examples
+
+```typescript
+Assert(["the", "quick", "brown", "fox"])
+  .hasNth(2)
+  .that.equals("brown");
+Assert("asdf").hasNth(3).that.equals("f");
+```
+
 [property]: property-assertions "Property assertions wiki page"
 [simple]: simple-assertions "Simple assertions wiki page"
+[that]: operators#that "The 'that' scope operator wiki entry."
