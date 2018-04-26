@@ -1,5 +1,42 @@
 As you'd expect, array assertions deal with the elements in an array. Compare this with [property] and [simple] assertions, which deal with entity properties and whole entities, respectively.
 
+## allSatisfy
+
+Checks whether all elements in the contextual array satisfy the given predicate.
+
+**Fluent scope:** Preserves/unchanged.
+
+```typescript
+allSatisfy(
+        predicate: (el: T, i?: number) => boolean
+    ): T extends any[] ? IFluentCore<T> : void;
+```
+
+### Example
+
+```typescript
+Assert(1,2,3).allSatisfy(e => e < 4);
+```
+
+## anySatisfy
+
+Checks whether any elements in the contextual array satisfy the given predicate.
+
+**Fluent scope:** Preserves/unchanged.
+
+
+```typescript
+anySatisfy(
+        predicate: (t: T) => boolean
+    ): T extends any[] ? IFluentCore<T> : void;
+```
+
+### Example
+
+```typescript
+Assert(1,2,3).anySatisfy(e => e % 2 === 0);
+```
+
 ## hasElements
 
 Verifies that the contextual value (an array) contains elements matching the given assertions.
