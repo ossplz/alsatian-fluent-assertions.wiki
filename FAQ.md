@@ -17,7 +17,7 @@ If it doesn't work, then we might have a real issue. In that case, please let us
 
 The API is still in an early stage of development, so we might come to it on our own, soon.
 
-In the near future, we hope to add several more fluent methods, and maybe to support Alsatian xUnit's Spy functionality.
+In the near future, we hope to add several more fluent methods, and maybe to support Alsatian xUnit's Spy functionality (this way, you won't have to import both Alsatian's `Expect` and this API's `Assert` when spying).
 
 ### Won't add
 This list is here mainly to remind the author why he chose against these features.
