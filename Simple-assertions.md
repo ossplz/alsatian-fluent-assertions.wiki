@@ -2,8 +2,7 @@ Where [property assertions][props] deal with an entity's specific properties, si
 
 ## converted
 Performs the specified transformation and returns the result in the fluent context.
-Shorthand for `hasProperty(o => transform(o)).that` (obviates `that`).
-Included for clarity.
+It's a shorthand for `hasProperty(...).that` which we include to aid clarity.
 
 **Scope:** Automatically switches/narrows to the converted value.
 
