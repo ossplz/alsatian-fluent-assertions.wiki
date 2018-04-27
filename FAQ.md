@@ -19,3 +19,11 @@ The API is still in an early stage of development, so we might come to it on our
 
 In the near future, we hope to add several more fluent methods, and maybe to support Alsatian xUnit's Spy functionality.
 
+### Won't add
+This list is here mainly to remind the author why he chose against these features.
+
+1. `.contains("substring")`
+   - this is handled by the more powerful `.matches(/substring/)`.
+2. Type-filtering the API (e.g., not showing array-specific methods for non-arrays).
+   - too restrictive when working with built-in types, but makes sense (and may implement) for Alsatian-specific types.
+   - increases API complexity for little gain.
