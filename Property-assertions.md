@@ -1,10 +1,12 @@
 The following assertions deal with the components of an entity. As with [simple] and [array] assertions, property assertions can be negated with `not` and `maybe` (see [operators]).
 
 ## has
-A shorthand alias for [hasProperties](#hasProperties), [hasProperty](#hasProperty), and [hasKeys](#hasKeys).
+A shorthand alias for [hasProperties](#hasProperties), [hasProperty](#hasProperty), 
+[hasElements](array-assertions#hasElements), and [hasKeys](#hasKeys).
 
 ```
-  Assert([1,2,3]).has(2);               // same as .hasKeys([1,2])
+  Assert(["a","b","c"]).has(2);             // same as .hasKeys([2])
+  Assert(["a","b","c"]).has(["b","c"]);     // same as .hasElements(["b","c"])
   Assert({ myProp: 3 }).has("myProp");      // same as .hasProperty(o => o.myProp)
   Assert({ myProp: 3 }).has(o => o.myProp); // same as .hasProperty(o => o.myProp)
   Assert({ myProp: 3 }).has({ myProp: 3 }); // same as .hasProperties({ myProp: 3 })
