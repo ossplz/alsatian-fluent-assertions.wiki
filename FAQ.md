@@ -1,6 +1,6 @@
-## The fluent grammar can be weird sometimes, yes?
+## The fluent grammar can sound weird sometimes, yes?
 
-Yes, but we're coding, not writing prose. 😛 We're doing our best within the confines of English and Typescript. So, please... file your formal complaints with Microsoft and Britain, and definitely Microsoft's British headquarters.
+Yes. But are we coding, or writing prose? 😛 We're doing our best within the confines of English and Typescript. So, please... file your formal complaints with Microsoft and Britain, and definitely Microsoft's British headquarters.
 
 Example:
 ```typescript
@@ -11,7 +11,7 @@ Assert(val)
 ```
 
 Moral of the story: if the API allows you to type it, it should work, even if the grammar sounds a bit off.
-If it doesn't work, then we might have a real issue. In that case, please let us know by submitting an issue.
+If it doesn't work, then we might have a real issue. In that case, please let us know by submitting it.
 
 ## Where is feature X? Would you please add fluent operator Y?
 
