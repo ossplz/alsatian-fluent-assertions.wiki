@@ -20,7 +20,7 @@ As with [hasAll](#hasAll) and [hasProperties](#hasProperties), this is an altern
 
 ## hasAsserts
 Alias for either [hasElements](array-assertions#hasElements) or [has](#has)/[hasProperties](#hasProperties)
-called with `MatchMode.asserts`. When calling user-provided lambdas, ensures the contextual
+called with `MatchMode.asserts`. When calling user-provided lambdas, this ensures the contextual
 value is already wrapped in an `Assert()`.
 
 ```typescript
