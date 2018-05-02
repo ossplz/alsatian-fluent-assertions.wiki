@@ -43,7 +43,8 @@ Assert(viewModel)
 
 Downsides to using our fluent API:
 
-1. The natural language grammar [can sound a bit unnatural, at times](FAQ), when compared to the Expect grammar.
+1. The API's natural language grammar [can sound a bit unnatural, at times](FAQ), when compared to the
+   Expect grammar. This is due to the API's ability to string assertions together, "fluently." :-)
 2. We haven't yet implemented support for Alsatian property and method spies. You'd have to use
    the default Expect framework, for the moment (you can use both, at the same time).
 
