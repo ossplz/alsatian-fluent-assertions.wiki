@@ -27,7 +27,7 @@ Expect(viewModel.prop).toMatch(regex);
 Expect(+viewModel.prop.match(regex)[0]).toEqual(3);
 ```
 
-Here's another way to write the first example:
+Here's another way to write the first example. This is more useful when you need to assert over multiple properties on `viewModel`:
 
 ```typescript
 const viewModel = new SomeClass();
@@ -39,11 +39,11 @@ Assert(viewModel)
   });
 ```
 
-(P.S. There are a number of ways to make [property assertions][properties]. For clarity, the above version is somewhat verbose.)
+(P.S. There are a number of ways to make nested [property assertions][properties]. For clarity, the above version is somewhat verbose.)
 
 Downsides to using our fluent API:
 
-1. The natural language grammar [can sound a bit unnatural, at times.](FAQ)
+1. The natural language grammar [can sound a bit unnatural, at times](FAQ), when compared to the Expect grammar.
 2. We haven't yet implemented support for Alsatian property and method spies. You'd have to use
    the default Expect framework, for the moment (you can use both, at the same time).
 
