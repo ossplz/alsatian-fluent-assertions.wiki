@@ -13,9 +13,8 @@ Here's an example of fluency and scope-narrowing:
 Assert(viewModel)
   .is(SomeClass)
   .has(o => o.prop)
-  .that.hasMatch(/(\d+)/) // narrow scope (that) to prop, then match
-  .that.has(matchParts => +matchParts[0])
-  .that.equals(3);
+  .that.hasMatch(/\d+/) // narrow scope (that) to prop, then match
+  .that.converted(Number).equals(7);
 ```
 
 Here's what that would look like in Alsatian's default Expect API:
@@ -23,7 +22,7 @@ Here's what that would look like in Alsatian's default Expect API:
 ```typescript
 Expect(viewModel instanceof SomeClass).toBeTruthy();
 Expect(viewModel.prop).toBeDefined();
-let regex = /(\d+)/;
+let regex = /\d+/;
 Expect(viewModel.prop).toMatch(regex);
 Expect(+viewModel.prop.match(regex)[0]).toEqual(3);
 ```
@@ -31,12 +30,12 @@ Expect(+viewModel.prop.match(regex)[0]).toEqual(3);
 Here's another way to write the first example:
 
 ```typescript
+const viewModel = new SomeClass();
 Assert(viewModel)
   .is(SomeClass)
   .hasProperties({
-    prop: p => Assert(p)
-      .hasMatch(/(\d+)/)
-      .that.hasElements([d => +d == 3], "fromStart");
+    prop: p => Assert(p).hasMatch(/\d+/)
+      .that.converted(Number).equals(7)
   });
 ```
 
