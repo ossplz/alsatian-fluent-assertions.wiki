@@ -1,8 +1,22 @@
 The following assertions deal with the components of an entity. As with [simple] and [array] assertions, property assertions can be negated with `not` and `maybe` (see [operators]).
 
+**A special note on negations:** when using the `not` or `maybe` operators to negate any of the property assertion methods listed, here, be mindful of the behavior when the contextual value is `undefined` or `null` instead of an object.
+
+```typescript
+Assert(undefined)
+  .not.hasProperties({ myProp: 1 })
+  .maybe(false).hasProperty(p => p.another);
+Assert(null)
+  .not.hasKeys("one", "two");
+```
+
+The above assertions will pass, because its true that undefined and null don't have those properties.
+If you want such assertions to fail, use [isDefined](simple-assertions#isdefined) in addition to the properties assertions.
+
 ## has
 A shorthand alias for [hasProperties](#hasProperties), [hasProperty](#hasProperty), 
-[hasElements](array-assertions#hasElements), and [hasKeys](#hasKeys).
+[hasElements](array-assertions#hasElements), and [hasKeys](#hasKeys). See those methods
+for details and any caveats.
 
 ```
   Assert(["a","b","c"]).has(2);             // same as .hasKeys([2])
