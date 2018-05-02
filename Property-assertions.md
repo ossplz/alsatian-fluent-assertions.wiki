@@ -11,7 +11,7 @@ Assert(null)
 ```
 
 The above assertions will pass, because its true that undefined and null don't have those properties.
-If you want such assertions to fail, use [isDefined](simple-assertions#isdefined) in addition to the properties assertions.
+If you want such assertions to fail, use [isDefined](simple-assertions#isdefined) in addition to the properties assertions. This behavior was implemented intentionally to keep tests simple.
 
 ## has
 A shorthand alias for [hasProperties](#hasProperties), [hasProperty](#hasProperty), 
@@ -27,10 +27,10 @@ for details and any caveats.
 ```
 
 ## hasAll
-Alternative [hasProperties](#hasProperties) that requires (at compile time) **all properties** to be specified, not only a subset. Failure to do so will result in compile-time errors. This helps ensure that your tests stay up-to-date with any model changes.
+Alternative [hasProperties](#hasProperties) that requires (at compile time) **all properties** to be specified, not only a subset. Failure to do so will result in compile-time errors. This helps ensure that your tests stay up-to-date with any model changes. Use when the situation permits.
 
 ## hasAllAsserts
-As with [hasAll](#hasAll) and [hasProperties](#hasProperties), this is an alternative to [hasAsserts](#hasAsserts) that requires (at compile time) **all properties** to be specified, not only a subset.
+As with [hasAll](#hasAll), this is a wrapper for [hasAsserts](#hasAsserts) that requires (at compile time) **all properties** to be specified, not only a subset.
 
 ## hasAsserts
 Alias for either [hasElements](array-assertions#hasElements) or [has](#has)/[hasProperties](#hasProperties)
@@ -48,6 +48,8 @@ As with the aliased methods, this only impacts lambda assertion behavior. All ot
 
 ## hasProperties
 Recursively asserts over the contextual value's properties.
+
+**Scope:** Preserves/unchanged.
 
 The following example demonstrates several ways of making these assertions.
 
@@ -75,6 +77,8 @@ Each property can be a:
 
 Verifies that the contextual value contains the given keys, with no assumptions made about the corresponding values.
 
+**Scope:** Preserves/unchanged.
+
 ```typescript
 Assert(viewModel).hasKeys(["one", "two", "three"]);
 ```
@@ -82,3 +86,4 @@ Assert(viewModel).hasKeys(["one", "two", "three"]);
 [simple]: simple-assertions "Simple assertions wiki page"
 [array]: array-assertions "Array assertions wiki page"
 [core]: core-selectors-and-modifiers "Core selectors and modifiers wiki page"
+[operators]: operators
