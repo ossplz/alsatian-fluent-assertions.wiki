@@ -149,5 +149,5 @@ Assert("asdf")
 [property]: property-assertions "Property assertions wiki page"
 [simple]: simple-assertions "Simple assertions wiki page"
 [that]: operators#that "The 'that' scope operator wiki entry."
-[MatchMode]: appendix---options#matchmode
-[LocationMode]: appendix---options#locationmode
+[MatchMode]: options#matchmode
+[LocationMode]: options#locationmode
