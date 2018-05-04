@@ -26,6 +26,9 @@ for details and any caveats.
   Assert({ myProp: 3 }).has({ myProp: 3 }); // same as .hasProperties({ myProp: 3 })
 ```
 
+### Options
+See [MatchMode] and [LocationMode] in the Appendix.
+
 ## hasAll
 Alternative [hasProperties](#hasProperties) that requires (at compile time) **all properties** to be specified, not only a subset. Failure to do so will result in compile-time errors. This helps ensure that your tests stay up-to-date with any model changes. Use when the situation permits.
 
@@ -46,6 +49,9 @@ Assert(obj).hasProperties({ myProp: v => v.equals(2) }, MatchMode.asserts);
 
 As with the aliased methods, this only impacts lambda assertion behavior. All other behavior, like non-lambda-valued property/element comparisons, remains the same.
 
+### Options
+See [MatchMode] in the Appendix.
+
 ## hasProperties
 Recursively asserts over the contextual value's properties.
 
@@ -64,14 +70,8 @@ The following example demonstrates several ways of making these assertions.
   });
 ```
 
-Each property can be a:
-
-1. lambda returning a boolean pass/fail
-2. void lambda
-3. lambda using a complete fluent sentence (as opposed to one with dangling core functions)
-4. regular expression
-5. value whose type is the same as the original property. In this case, a strict equals (===) will be performed.
-6. nested dictionary of property assertions for that (complex) value's properties
+### Options
+You can change how the API interprets property assertions. See [MatchMode] in the Appendix.
 
 ## hasKeys
 
@@ -87,3 +87,5 @@ Assert(viewModel).hasKeys(["one", "two", "three"]);
 [array]: array-assertions "Array assertions wiki page"
 [core]: core-selectors-and-modifiers "Core selectors and modifiers wiki page"
 [operators]: operators
+[MatchMode]: options#matchmode
+[LocationMode]: options#locationmode
