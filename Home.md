@@ -27,7 +27,7 @@ Expect(viewModel.prop).toMatch(regex);
 Expect(+viewModel.prop.match(regex)[0]).toEqual(7);
 ```
 
-Here's another way to write the first example. This is more useful when you need to assert over multiple properties on `viewModel`:
+Here's another way to write the first example. This way is more useful when you need to assert over multiple properties on `viewModel`:
 
 ```typescript
 const viewModel = new SomeClass();
