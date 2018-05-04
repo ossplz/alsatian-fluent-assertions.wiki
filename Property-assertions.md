@@ -50,7 +50,7 @@ Assert(obj).hasProperties({ myProp: v => v.equals(2) }, MatchMode.asserts);
 As with the aliased methods, this only impacts lambda assertion behavior. All other behavior, like non-lambda-valued property/element comparisons, remains the same.
 
 ### Options
-See [MatchMode] in the Appendix.
+See [LocationMode] in the Appendix.
 
 ## hasProperties
 Recursively asserts over the contextual value's properties.
