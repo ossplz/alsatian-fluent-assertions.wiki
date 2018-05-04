@@ -2,7 +2,9 @@ This page details some of the options available in the API.
 
 ## LocationMode
 
-Used in: `has`, `hasElements`
+Specifies how to locate elements within an array.
+
+Used in: `hasElements` and its shared aliases, `has` and `hasAsserts`.
 
 ### LocationMode.contains (default)
 Only requires that the items in the expected array exist within the contextual value
@@ -19,6 +21,8 @@ Requires that the contextual value contain the expected values as a subsequence.
 
 ## MatchMode
 
+Specifies how to interpret property assertions.
+
 Used in: `has`, `hasProperties`, `hasAll`, `hasElements`.
 
 #### MatchMode.asserts
@@ -34,11 +38,12 @@ rather than failing when one is missing.
 
 #### MatchMode.normal (default)
 Tries to interpret assertion properties as a person might. If the property is a:
-  1. Lambda - then either assert, or use the boolean return value to determine pass/fail (true/false).
+  1. Lambda - then either assume it will perform its own assertions, or use the boolean return value to determine pass/fail (true/false).
   2. RegExp - then, if the actual value is a string, check for a match.
        If its a regular expression, perform a strict equals (===) on their string
        representations. Otherwise, throw.
-  3. all else - perform a deep, strict equals.
+  3. Object - recursively match according to 1-4.
+  4. All Else - perform a strict equals.
 
 A lambda assertion should be of the form
 ```typescript
@@ -47,3 +52,18 @@ A lambda assertion should be of the form
 
 where actualValue is the current property's value, and IFluentNode is the return
 value of an assertion (lets the framework know you didn't intend a boolean assertion).
+
+##### Example of each MatchMode.normal value
+```typescript
+Assert(obj).has({
+  propFnA: p => p > 3,                          // a boolean assertion, true = pass
+  propFnB: p => Assert(p).isDefined(),          // return value is not a boolean, so pass
+  propFnC: p => Assert(p).isDefined() && false, // caution: this will always fail, even if defined
+  propStrRE: /something/,                       // passes if matches RegExp
+  propRERE: /something/,                        // passes if string representations match
+  propObj: {                                    // passes if nested assertions pass
+    nestedProp: // ...
+  },
+  propOther: "any other value type"                 // passes, if strictly equal
+});
+```
