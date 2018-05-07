@@ -27,10 +27,13 @@ for details and any caveats.
 ```
 
 ### Options
-See [MatchMode] and [LocationMode] in the Appendix.
+See [MatchMode] and [LocationMode] on the Options page.
 
 ## hasAll
 Alternative [hasProperties](#hasProperties) that requires (at compile time) **all properties** to be specified, not only a subset. Failure to do so will result in compile-time errors. This helps ensure that your tests stay up-to-date with any model changes. Use when the situation permits.
+
+### Options
+You can change how the API interprets property (and element) assertions. See [MatchMode] on the Options page.
 
 ## hasAllAsserts
 As with [hasAll](#hasAll), this is a wrapper for [hasAsserts](#hasAsserts) that requires (at compile time) **all properties** to be specified, not only a subset.
@@ -71,7 +74,7 @@ The following example demonstrates several ways of making these assertions.
 ```
 
 ### Options
-You can change how the API interprets property assertions. See [MatchMode] in the Appendix.
+You can change how the API interprets property (and element) assertions. See [MatchMode] on the Options page.
 
 ## hasKeys
 
