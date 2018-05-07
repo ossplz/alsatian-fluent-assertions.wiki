@@ -57,7 +57,7 @@ value of an assertion (lets the framework know you didn't intend a boolean asser
 ```typescript
 Assert(obj).has({
   propFnA: p => p > 3,                          // a boolean assertion, true = pass
-  propFnB: p => Assert(p).isDefined(),          // return value is not a boolean, so pass
+  propFnB: p => Assert(p).isDefined(),          // pass if propFnB is defined.
   propFnC: p => Assert(p).isDefined() && false, // caution: this will always fail, even if defined
   propStrRE: /something/,                       // passes if matches RegExp
   propRERE: /something/,                        // passes if string representations match
