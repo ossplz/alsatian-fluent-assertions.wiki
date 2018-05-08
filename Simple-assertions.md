@@ -211,8 +211,8 @@ and, if provided, the assertion will fail if the thrown error isn't an instance 
 **Scope:** Can be narrowed to the actual error object for further matching (see [that]).
 
 ```typescript
-throw(): INarrowableFluentCore<T, Error>;
-throw<TError extends Error>(errorType?: {
+throws(): INarrowableFluentCore<T, Error>;
+throws<TError extends Error>(errorType?: {
         new(...args: Array<any>): TError;
     }): INarrowableFluentCore<T, TError>;
 ```
