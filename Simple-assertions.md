@@ -108,7 +108,7 @@ isDefined(): IFluentCore<T>;
 
 ### Example
 ```typescript
-Assert(val).defined();
+Assert(val).isDefined();
 ```
 
 ## isEmpty
