@@ -66,8 +66,10 @@ Or, you can use [properties matchers][properties]:
 ```typescript
 Assert(viewModel)
   .hasAsserts({
-    someProp: a => a.isDefined(),
-    someOther: 3,
+    someProp: {
+      itsOwnProp: a => a.isDefined(),
+      someOther: 3
+    }
   });
 ```
 
