@@ -146,6 +146,22 @@ Assert("").isFalsy(); // pass
 Assert(" ").isFalsy(); // fail
 ```
 
+## isNull
+Asserts that the value is strictly null. Equivalent to `.equals(null)`, but included for readability.
+
+**Scope:** Preserves/unchanged.
+
+```typescript
+isNull(): IFluentCore<T>;
+```
+
+### Example
+```typescript
+Assert(obj)
+  .isDefined() // can pass when null
+  .not.isNull();
+```
+
 ## isTruthy
 Asserts that the value can be coerced to true. Ex: non-empty strings, numbers not equal
 to zero, objects, true, etc.
