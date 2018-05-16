@@ -1,5 +1,19 @@
 This page details some of the options available in the API.
 
+## At
+Specifies how to locate a substring within a string.
+
+Used in: `contains`.
+
+### At.start
+Requires that the string begin with the given substring.
+
+### At.end
+Requires that the string end with the given substring.
+
+### At.anywhere
+(Default) Only requires that the string contain the given substring.
+
 ## LocationMode
 
 Specifies how to locate elements within an array.
