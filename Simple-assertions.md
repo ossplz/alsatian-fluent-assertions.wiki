@@ -1,5 +1,21 @@
 Where [property assertions][props] deal with an entity's specific properties, simple entity assertions talk about the whole entity, itself. This page describes the available methods.
 
+## contains
+Checks whether the given string exists in the contextual value (also a string),
+at the given location. For array-contains assertions, see [hasElements].
+
+**Scope:** Preserves/unchanged.
+
+```typescript
+contains(expected: T, location?: At): IFluentCore<T>;
+```
+
+### Example
+```typescript
+Assert("something").contains("thing");
+Assert("something").contains("some", At.start);
+```
+
 ## converted
 Performs the specified transformation and returns the result in the fluent context.
 It's a shorthand for `hasProperty(...).that` which we include to aid clarity.
@@ -245,3 +261,4 @@ Assert(lambda)
 
 [props]: property-assertions "Property assertions wiki page"
 [that]: operators#that "The 'that' scope operator documentation."
+[hasElements]: array-assertions#hasElements "The hasElements wiki page"
