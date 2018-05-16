@@ -16,6 +16,9 @@ Assert("something").contains("thing");
 Assert("something").contains("some", At.start);
 ```
 
+### Options
+See [At] on the options page.
+
 ## converted
 Performs the specified transformation and returns the result in the fluent context.
 It's a shorthand for `hasProperty(...).that` which we include to aid clarity.
@@ -262,3 +265,4 @@ Assert(lambda)
 [props]: property-assertions "Property assertions wiki page"
 [that]: operators#that "The 'that' scope operator documentation."
 [hasElements]: array-assertions#haselements "The hasElements wiki page"
+[At]: options#at
