@@ -261,4 +261,4 @@ Assert(lambda)
 
 [props]: property-assertions "Property assertions wiki page"
 [that]: operators#that "The 'that' scope operator documentation."
-[hasElements]: array-assertions#hasElements "The hasElements wiki page"
+[hasElements]: array-assertions#haselements "The hasElements wiki page"
