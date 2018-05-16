@@ -22,8 +22,9 @@ In the near future, we hope to add several more fluent methods, and maybe to sup
 ### Won't add
 This list is here mainly to remind the author why he chose against these features.
 
-1. `.contains("substring")`
-   - this is handled by the more powerful `.matches(/substring/)`.
+1. ~~`.contains("substring")`~~
+   - ~~this is handled by the more powerful `.matches(/substring/)`.~~
+   - I am funny, sometimes. Totally needed a contains. It has been added.
 2. Type-filtering the API (e.g., not showing array-specific methods for non-arrays).
    - too restrictive when working with built-in types, but makes sense (and may implement) for Alsatian-specific types.
    - increases API complexity for little gain.
