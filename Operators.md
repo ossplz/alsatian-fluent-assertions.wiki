@@ -10,9 +10,12 @@ let propVal = Assert({ prop: 3 }).has(p => p.prop).lastContextualValue;
 ```
 
 ## kThx
-"K, thanks." :-) Ends a scope entered by the [that] operator. Think of it like a stack pop.
+"K, thanks." :-) Ends a scope entered by the [that] operator. Think of it like a stack pop 
+operation on the fluent scope. Hence, if you are three levels down when asserting over
+an object's properties, `kThx.kThx.kThx` would return you to the first level.
 
-It's intended to provide an alternative to dictionary assertions (see the [hasProperties] operators).
+This operator, combined with the `that` operator, is intended to facilitate an alternative
+mode of expression from dictionary-style property assertions (see the [hasProperties] operators).
 
 ```typescript
 Assert({ a: { b: "c", d: "e" }, 5: { 16: 2, 17: 3}})
@@ -24,6 +27,8 @@ Assert({ a: { b: "c", d: "e" }, 5: { 16: 2, 17: 3}})
     .has(o => o[16]).that.equals(2).kThx
     .has(o => o[17]).that.equals(3);
 ```
+
+Is this operator completely necessary? You decide! K, thx. Bye!
 
 ## maybe
 Conditional `not` intended to facilitate parameterized testing (e.g., `@TestCase`).
