@@ -72,4 +72,4 @@ Assert({ prop: 3})
 ```
 
 [that]: #that
-[hasProperties]: Property-assertions#hasProperties
+[hasProperties]: Property-assertions#hasproperties
