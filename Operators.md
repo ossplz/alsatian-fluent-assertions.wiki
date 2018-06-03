@@ -2,7 +2,6 @@ The fluent assertions API has several operators available to modify the current,
 They are listed alphabetically, below.
 
 ## lastContextualValue
-
 Unwraps the contextual value from the Expect framework, and returns it. Useful mainly for debugging.
 
 ```typescript
@@ -10,8 +9,23 @@ let propVal = Assert({ prop: 3 }).has(p => p.prop).lastContextualValue;
 // propVal now equals 3
 ```
 
-## maybe
+## kThx
+"K, thanks." :-) Ends a scope entered by the [that] operator. Think of it like a stack pop.
 
+It's intended to provide an alternative to dictionary assertions (see the [hasProperties] operators).
+
+```typescript
+Assert({ a: { b: "c", d: "e" }, 5: { 16: 2, 17: 3}})
+  .has(o => o.a).that
+    .has(o => o.b).that.equals("c").kThx
+    .has(o => o.d).that.equals("e").kThx
+    .kThx
+  .has(o => o[5]).that
+    .has(o => o[16]).that.equals(2).kThx
+    .has(o => o[17]).that.equals(3);
+```
+
+## maybe
 Conditional `not` intended to facilitate parameterized testing (e.g., `@TestCase`).
 
 **Note:** As with `not`, `maybe` only affects the next term. This is intentional since
@@ -24,7 +38,6 @@ Assert(lambda).maybe(will).throws();
 
 
 ## not
-
 Negates subsequent context, e.g., `Assert(val).not.equals(3)`.
 
 **Note:** Negation only applies to the next term. For example:
@@ -46,7 +59,6 @@ Assert(lambda)
 ```
 
 ## that
-
 Narrows the assertion scope to the last operation's implied result. Available only when
 narrowing the scope is possible/meaningful.
 
@@ -58,3 +70,6 @@ Assert({ prop: 3})
   .has(p => p.prop)
   .equals(3);        // will fail - speaks of original object, which does not equal 3.
 ```
+
+[that]: #that
+[hasProperties]: Property-assertions#hasProperties
