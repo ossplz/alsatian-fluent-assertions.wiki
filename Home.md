@@ -50,10 +50,20 @@ Downsides to using our fluent API:
 
 ## Forking scopes
 
-Note that, at the fluent level, scopes can only narrow. To fork a scope, there are at least a
-couple options.
+Note that, at the fluent level, the assertion scope can narrow to individual properties via the
+'[that]' operator, and they can broaden via the '[kThx][kthx]' operator not unlike the push and
+pop stack operations.
 
-First, you can break it apart by assigning it to a variable:
+```typescript
+Assert({ a: "b", c: "d", 3: 1415 })
+  .has(o => o.a).that.equals("b").kThx
+  .has(o => o.c).that.equals("d").kThx
+  .has(o => o[3]).that.equals(1415);
+```
+
+Please see [kThx][kthx] and [that] for more information and examples.
+
+Beyond that, you can also break the assertion scope apart by assigning it to a variable:
 
 ```typescript
 let a = Assert(viewModel).has(v => v.someProp);
@@ -74,3 +84,5 @@ Assert(viewModel)
 ```
 
 [properties]: property-assertions "Property assertions page"
+[kthx]: Operators#kthx
+[that]: Operators#that
