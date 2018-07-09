@@ -1,7 +1,25 @@
 The fluent assertions API has several operators available to modify the current, fluent expression.
 They are listed alphabetically, below.
 
-## lastContextualValue
+## forReason
+Adds metadata to a fluent string of assertions. Use where more fine-grained documentation is desired
+than can be provided by `@Test("description strings")`.
+
+**Note:** Not used much, now. Might be used for better statistics and error reporting, in the future.
+
+```typescript
+forReason(reason: string, data?: any): IFluentCore<T, TNext, TPrev>
+```
+
+**Example:**
+```typescript
+Assert(weirdThing)
+  .forReason("My clarification of what intended behavior this assertion documents", { tags: ["critical"] } )
+  .matches(/some regexp/)
+  /* ... */;
+```
+
+## lastContextualValue (property)
 Unwraps the contextual value from the Expect framework, and returns it. Useful mainly for debugging.
 
 ```typescript
@@ -9,7 +27,7 @@ let propVal = Assert({ prop: 3 }).has(p => p.prop).lastContextualValue;
 // propVal now equals 3
 ```
 
-## kThx
+## kThx (property)
 "K, thanks." :-) Ends a scope entered by the [that] operator. Think of it like a stack pop 
 operation on the fluent scope. Hence, if you are three levels down when asserting over
 an object's properties, `kThx.kThx.kThx` would return you to the first level.
@@ -42,7 +60,7 @@ Assert(lambda).maybe(will).throws();
 ```
 
 
-## not
+## not (property)
 Negates subsequent context, e.g., `Assert(val).not.equals(3)`.
 
 **Note:** Negation only applies to the next term. For example:
@@ -53,7 +71,7 @@ Assert(lambda)
     .that.has({ message: msg });
 ```
 
-It might be tempting to believe this assertion will pass as long as any errors thrown don't have a message
+It might be tempting to believe the above assertion will pass as long as any errors thrown don't have a message
 equal to `msg`. However, `.not.throws()` will fail before `.has()` has a chance to execute. The proper
 way to write this is:
 
@@ -63,7 +81,7 @@ Assert(lambda)
   .not.has({ message: msg });
 ```
 
-## that
+## that (property)
 Narrows the assertion scope to the last operation's implied result. Available only when
 narrowing the scope is possible/meaningful.
 
